@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 - 2026-12-15
+
+### Added
+- PHP 8.6 support.
+- Windows job in CI.
+
+### Changed
+- GUIDs are always generated with `random_bytes()` and are lowercase on every system. On Windows with `com_dotnet` enabled they were uppercase before.
+
 ## 3.0.0 - 2026-02-21
 
 ### Changed

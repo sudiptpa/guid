@@ -14,7 +14,7 @@ final class GuidTest extends TestCase
         $guid = (new Guid())->create();
 
         self::assertSame(36, strlen($guid));
-        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $guid);
+        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $guid);
     }
 
     public function testCreateReturnsWrappedGuidWhenTrimIsFalse(): void
@@ -24,7 +24,7 @@ final class GuidTest extends TestCase
         self::assertSame(38, strlen($guid));
         self::assertSame('{', $guid[0]);
         self::assertSame('}', $guid[37]);
-        self::assertMatchesRegularExpression('/^\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}$/', $guid);
+        self::assertMatchesRegularExpression('/^\{[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\}$/', $guid);
     }
 
     public function testGuidsStayLowercaseAndWellFormedAcrossManyRuns(): void

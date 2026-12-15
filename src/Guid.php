@@ -15,8 +15,6 @@ class Guid
 
     /**
      * Returns a GUID string.
-     *
-     * @link http://php.net/manual/en/function.com-create-guid.php#119168
      */
     public function create(bool $trim = true): string
     {

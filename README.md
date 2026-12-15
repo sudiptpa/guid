@@ -20,7 +20,8 @@ If this package has been useful to you, GitHub Sponsors is a simple way to suppo
 
 ## Compatibility
 
-- Supported and CI-tested on PHP 8.2, 8.3, 8.4, and 8.5.
+- Supported and CI-tested on PHP 8.2, 8.3, 8.4, 8.5, and 8.6.
+- GUIDs are random version 4 and lowercase on every system.
 - Need legacy PHP support below 8.2? Use `sudiptpa/guid:^2.0`.
 
 ## Installation
