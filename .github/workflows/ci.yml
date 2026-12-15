@@ -42,13 +42,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-php-${{ matrix.php }}-composer-
 
-      - name: Probe com_create_guid (temporary)
-        if: matrix.extensions == 'com_dotnet'
-        shell: bash
-        run: |
-          php -r 'var_dump(extension_loaded("com_dotnet"), function_exists("com_create_guid"));'
-          php -r 'for ($i = 0; $i < 3; $i++) { var_dump(com_create_guid()); }'
-
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
