@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1 - 2026-12-15
+
+### Added
+- PHP 8.6 support.
+- CI on Linux, Windows and macOS.
+
 ## 3.0.0 - 2026-02-21
 
 ### Changed

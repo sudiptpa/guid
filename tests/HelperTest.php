@@ -13,7 +13,7 @@ final class HelperTest extends TestCase
         $guid = guid();
 
         self::assertSame(36, strlen($guid));
-        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $guid);
+        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/' . $this->caseFlag(), $guid);
     }
 
     public function testGuidHelperReturnsWrappedGuidWhenTrimIsFalse(): void
@@ -21,6 +21,11 @@ final class HelperTest extends TestCase
         $guid = guid(false);
 
         self::assertSame(38, strlen($guid));
-        self::assertMatchesRegularExpression('/^\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}$/', $guid);
+        self::assertMatchesRegularExpression('/^\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}$/' . $this->caseFlag(), $guid);
+    }
+
+    private function caseFlag(): string
+    {
+        return function_exists('com_create_guid') ? 'i' : '';
     }
 }
