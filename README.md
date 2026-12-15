@@ -21,7 +21,7 @@ If this package has been useful to you, GitHub Sponsors is a simple way to suppo
 ## Compatibility
 
 - Supported and CI-tested on PHP 8.2, 8.3, 8.4, 8.5, and 8.6.
-- GUIDs are random version 4 and lowercase on every system.
+- On Windows with the `com_dotnet` extension enabled, the GUID comes from the system function `com_create_guid()`, so its letter case follows Windows.
 - Need legacy PHP support below 8.2? Use `sudiptpa/guid:^2.0`.
 
 ## Installation
